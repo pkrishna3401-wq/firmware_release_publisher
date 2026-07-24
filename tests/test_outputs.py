@@ -32,7 +32,6 @@ GATEWAY_URL = "http://127.0.0.1:7070"
 RECEIPT_MASK = re.compile(r"RECEIPT=[^ ]+")
 
 PUBLISHERS = {
-    "node": ["node", "publisher/release-publisher.mjs", "--report"],
     "python": [sys.executable, "publisher/release_publisher.py", "--report"],
 }
 
@@ -81,7 +80,7 @@ def _run_report(impl: str) -> str:
     return proc.stdout.strip()
 
 
-@pytest.fixture(params=["node", "python"])
+@pytest.fixture(params=["python"])
 def publisher_impl(request):
     _reset_publisher_state()
     return request.param

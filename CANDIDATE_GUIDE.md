@@ -29,13 +29,13 @@ Your job is to (re)write the publisher so that it:
 The one file you deliver is:
 
 ```
-/app/publisher/release-publisher.mjs
+/app/publisher/release_publisher.py
 ```
 
 It is run by the grader (and by you) via:
 
 ```
-npm run report        # = node publisher/release-publisher.mjs --report
+npm run report        # = python3 publisher/release_publisher.py --report
 ```
 
 ### What this exercise assesses
@@ -59,7 +59,7 @@ Everything lives under `/app` inside the container:
 | `distribution-gateway/` | The provided Express service. **Do not modify it.** |
 | `keys/current/` | The signing keypair currently in force (`current.key.pem`, `current.cert.pem`). |
 | `keys/revoked/` | The old, rotated-out keypair. Signing with it fails — do not use it. |
-| `publisher/` | **Empty — this is where your `release-publisher.mjs` goes.** |
+| `publisher/` | **Empty — this is where your `release_publisher.py` goes.** |
 
 You create `releases.duckdb` at run time; it is not pre-created.
 

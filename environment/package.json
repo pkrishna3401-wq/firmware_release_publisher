@@ -6,8 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "report": "node publisher/release-publisher.mjs --report",
-    "report:python": "python publisher/release_publisher.py --report"
+    "report": "python3 publisher/release_publisher.py --report"
   },
   "dependencies": {
     "duckdb": "1.1.3"

@@ -11,7 +11,7 @@ subcategories = [
 number_of_milestones = 0
 codebase_size = "small"
 languages = [
-    "javascript",
+    "python",
     "sql",
 ]
 tags = [
