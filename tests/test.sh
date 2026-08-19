@@ -20,13 +20,13 @@ cleanup() {
 trap cleanup EXIT
 
 for _ in $(seq 1 60); do
-  if node -e "fetch('http://127.0.0.1:7070/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))" >/dev/null 2>&1; then
+  if node -e "fetch('http://127.0.0.1:7070/v1/signing-key/current').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))" >/dev/null 2>&1; then
     break
   fi
   sleep 0.25
 done
 
-if ! node -e "fetch('http://127.0.0.1:7070/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))" >/dev/null 2>&1; then
+if ! node -e "fetch('http://127.0.0.1:7070/v1/signing-key/current').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))" >/dev/null 2>&1; then
   echo "Error: distribution gateway did not become healthy."
   exit 2
 fi

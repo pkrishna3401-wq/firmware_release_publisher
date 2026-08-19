@@ -29,13 +29,13 @@ Your job is to (re)write the publisher so that it:
 The one file you deliver is:
 
 ```
-/app/publisher/release_publisher.py
+solution/publisher/release-publisher.mjs
 ```
 
 It is run by the grader (and by you) via:
 
 ```
-npm run report        # = python3 publisher/release_publisher.py --report
+npm run report        # = node solution/publisher/release-publisher.mjs --report
 ```
 
 ### What this exercise assesses
